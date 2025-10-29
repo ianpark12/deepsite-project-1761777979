@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IC Research - Clinical Trials</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .study-card {
+            transition: all 0.3s ease;
+        }
+        .study-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .modal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #4338ca, #7c3aed);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="bg-blue-600 text-white p-2 rounded-lg mr-3">
+                    <i class="fas fa-flask text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-800">IC Research</h1>
+                    <p class="text-sm text-gray-600">Member of Eximia Clinical Research Network</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#studies" class="text-gray-700 hover:text-blue-600">Studies</a>
+                <a href="#benefits" class="text-gray-700 hover:text-blue-600">Benefits</a>
+                <a href="#process" class="text-gray-700 hover:text-blue-600">Process</a>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600">Contact</a>
+            </div>
+            <button class="md:hidden text-gray-700">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-4">Join a Paid Clinical Trial Today</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">Your participation helps advance medical research while receiving compensation for your time</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openModal('adult')" class="btn-primary text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition">
+                    View Adult Studies
+                </button>
+                <button onclick="openModal('pediatric')" class="bg-white text-blue-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition">
+                    View Pediatric Studies
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Studies Section -->
+    <section id="studies" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Currently Enrolling Studies</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Study Card 1 -->
+                <div class="study-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-100 text-blue-600 p-2 rounded-full mr-3">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800">Hidradenitis Suppurativa</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Clinical research study for adults with Hidradenitis Suppurativa. Compensation available for qualified participants.</p>
+                        <button onclick="openStudyModal('Hidradenitis Suppurativa')" class="btn-primary text-white font-medium py-2 px-6 rounded-lg w-full transition">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Study Card 2 -->
+                <div class="study-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-green-100 text-green-600 p-2 rounded-full mr-3">
+                                <i class="fas fa-allergies"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800">Atopic Dermatitis</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Research study for adults with Atopic Dermatitis. Receive study-related care at no cost with compensation.</p>
+                        <button onclick="openStudyModal('Atopic Dermatitis')" class="btn-primary text-white font-medium py-2 px-6 rounded-lg w-full transition">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Study Card 3 -->
+                <div class="study-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-purple-100 text-purple-600 p-2 rounded-full mr-3">
+                                <i class="fas fa-hand-holding-medical"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800">Lichen Simplex Chronicus</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Clinical trial for Lichen Simplex Chronicus. Health insurance not required - compensation up to $100 per visit.</p>
+                        <button onclick="openStudyModal('Lichen Simplex Chronicus')" class="btn-primary text-white font-medium py-2 px-6 rounded-lg w-full transition">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Benefits of Joining a Clinical Trial</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Benefit 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 text-center">
+                    <div class="bg-blue-100 text-blue-600 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-dollar-sign text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Compensation</h3>
+                    <p class="text-gray-600">Receive up to $100 per visit for your time and effort</p>
+                </div>
+                
+                <!-- Benefit 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 text-center">
+                    <div class="bg-green-100 text-green-600 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heartbeat text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">No Cost Care</h3>
+                    <p class="text-gray-600">Study-related medication and care provided at no cost</p>
+                </div>
+                
+                <!-- Benefit 3 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 text-center">
+                    <div class="bg-purple-100 text-purple-600 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">No Insurance Needed</h3>
+                    <p class="text-gray-600">Health insurance is not required to participate</p>
+                </div>
+                
+                <!-- Benefit 4 -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 text-center">
+                    <div class="bg-yellow-100 text-yellow-600 p-4 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-search-plus text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Advanced Treatment</h3>
+                    <p class="text-gray-600">Access to new treatment options before they're widely available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">How the Process Works</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <!-- Step 1 -->
+                <div class="flex flex-col md:flex-row mb-8">
+                    <div class="md:w-1/4 flex justify-center mb-4 md:mb-0">
+                        <div class="bg-blue-600 text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold">1</div>
+                    </div>
+                    <div class="md:w-3/4">
+                        <h3 class="text-xl font-semibold mb-2">Screening</h3>
+                        <p class="text-gray-600">We'll start with a phone or in-person screening to confirm whether the study is a good fit for you.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="flex flex-col md:flex-row mb-8">
+                    <div class="md:w-1/4 flex justify-center mb-4 md:mb-0">
+                        <div class="bg-blue-600 text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold">2</div>
+                    </div>
+                    <div class="md:w-3/4">
+                        <h3 class="text-xl font-semibold mb-2">Visits</h3>
+                        <p class="text-gray-600">Study visits take place at our Murfreesboro location where our team will guide you through every step.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="flex flex-col md:flex-row mb-8">
+                    <div class="md:w-1/4 flex justify-center mb-4 md:mb-0">
+                        <div class="bg-blue-600 text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold">3</div>
+                    </div>
+                    <div class="md:w-3/4">
+                        <h3 class="text-xl font-semibold mb-2">Care & Safety</h3>
+                        <p class="text-gray-600">Your safety and comfort are our top priorities, and you'll work with trained medical professionals throughout.</p>
+                    </div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-1/4 flex justify-center mb-4 md:mb-0">
+                        <div class="bg-blue-600 text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold">4</div>
+                    </div>
+                    <div class="md:w-3/4">
+                        <h3 class="text-xl font-semibold mb-2">Compensation</h3>
+                        <p class="text-gray-600">You'll receive compensation for your time and effort as you complete the study.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Ready to Make a Difference?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join a clinical trial today and contribute to medical advancements while receiving compensation.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openModal('adult')" class="btn-primary text-white font-semibold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition">
+                    View Adult Studies
+                </button>
+                <button onclick="openModal('pediatric')" class="bg-white text-blue-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:shadow-xl transition">
+                    View Pediatric Studies
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 bg-blue-600 text-white p-8 flex flex-col justify-center">
+                        <h2 class="text-2xl font-bold mb-4">Contact Us</h2>
+                        <div class="mb-6">
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-phone-alt mr-3"></i>
+                                <span>615-265-0493</span>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <i class="fas fa-envelope mr-3"></i>
+                                <span>info@icresearch.com</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt mr-3 mt-1"></i>
+                                <span>1035 N Highland Ave.,<br>Murfreesboro, TN 37130</span>
+                            </div>
+                        </div>
+                        <a href="https://eximiaresearch.com/location/tn/murfreesboro/icr-m/" target="_blank" class="inline-block bg-white text-blue-600 font-semibold py-2 px-6 rounded-lg mt-4">
+                            Visit Our Website
+                        </a>
+                    </div>
+                    <div class="md:w-1/2 p-8">
+                        <h3 class="text-xl font-semibold mb-6 text-gray-800">Have Questions?</h3>
+                        <form>
+                            <div class="mb-4">
+                                <input type="text" placeholder="Your Name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <input type="email" placeholder="Your Email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <input type="tel" placeholder="Your Phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <textarea placeholder="Your Message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary text-white font-semibold py-2 px-6 rounded-lg w-full">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <div class="bg-blue-600 text-white p-2 rounded-lg mr-3">
+                            <i class="fas fa-flask"></i>
+                        </div>
+                        <h3 class="text-xl font-bold">IC Research</h3>
+                    </div>
+                    <p class="text-gray-400 mt-2">Member of Eximia Clinical Research Network</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <i
+</body>
+</html>
